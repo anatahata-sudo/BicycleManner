@@ -51,13 +51,22 @@ public class PlayerInteractor : MonoBehaviour
             return;
         }
 
-        Current = FindTarget();
+        SetCurrent(FindTarget());
         UpdatePrompt();
 
         if (Current != null && keyboard != null && keyboard.eKey.wasPressedThisFrame)
         {
             StartConversation(Current);
         }
+    }
+
+    /// <summary>狙っている相手を切り替え、光らせる相手も切り替える。</summary>
+    void SetCurrent(Interactable target)
+    {
+        if (Current == target) return;
+        if (Current != null) Current.SetHighlighted(false);
+        Current = target;
+        if (Current != null) Current.SetHighlighted(true);
     }
 
     /// <summary>画面の中心から視線を飛ばし、話しかけられる相手を探す。</summary>
@@ -87,6 +96,7 @@ public class PlayerInteractor : MonoBehaviour
     {
         IsTalking = true;
         Current = target;
+        target.SetHighlighted(false); // 会話中は光らせない
         if (promptLabel != null) promptLabel.gameObject.SetActive(false);
 
         SetControlsEnabled(false);
