@@ -12,7 +12,10 @@ public class Interactable : MonoBehaviour
     [Tooltip("近づいたときに表示する言葉")]
     [SerializeField] string prompt = "声をかける";
 
-    [Tooltip("この人の事象のID（担当③の事象データと対応させる予定）")]
+    [Tooltip("この人の事象データ（ランダム配置のときは自動で入る）")]
+    public EventData eventData;
+
+    [Tooltip("この人の事象のID（ランダム配置のときは自動で入る）")]
     public string eventId;
 
     [Tooltip("話しかけられるかどうか。回答済みの人は false にする")]
@@ -113,7 +116,9 @@ public class Interactable : MonoBehaviour
 
     public void Interact(PlayerInteractor by)
     {
-        Debug.Log($"{name} に話しかけた（eventId: {eventId}）");
+        string title = eventData != null ? eventData.title : "（事象データなし）";
+        string kind = eventData == null ? "" : (eventData.isViolation ? "違反" : "違反ではない");
+        Debug.Log($"{name} に話しかけた（eventId: {eventId}／{title}／{kind}）");
         onInteract?.Invoke(this);
     }
 
